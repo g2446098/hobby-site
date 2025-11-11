@@ -1,0 +1,67 @@
+body {
+  background-color: beige;
+  color: maroon;
+}
+
+/* RGB値を16進数で指定 */
+.red-text {
+  color: #FF0000;  /* 赤色 */
+}
+/* RGB値を10進数で指定 */
+.blue-background {
+  background-color: rgb(0, 0, 255);  /* 青色 */
+}
+/* HSL値で指定 */
+.green-border {
+  border: 2px solid hsl(120, 100%, 25%);  /* 濃い緑色 */
+}
+/* 透明度を含むRGBA値で指定 */
+.semi-transparent-yellow {
+  background-color: rgba(255, 255, 0, 0.5);  /* 半透明の黄色 */
+}
+
+table {
+  border-collapse: collapse;
+  border: solid 1px maroon;
+}
+
+tr {
+  border-top: solid 1px maroon;
+}
+
+th, td {
+  border-left: solid 1px maroon;
+}
+
+#detail {
+  display: none;
+}
+
+body.-showdetail #master {
+  display: none;
+}
+
+body.-showdetail #detail {
+  display: block;
+}
+
+th {
+  cursor: pointer;
+  position: relative;
+  padding-right: 1.2em;
+  &::after {
+    content: "";
+    display: inline-block;
+    position: absolute;
+    top: calc(50% - 0.5em);
+    right: 0.1em;
+    width: 1em;
+    height: 1em;
+  }
+  &[data-sort-order="asc"]::after {
+    content: "▲";
+  }
+  &[data-sort-order="desc"]::after {
+    content: "▼";
+  }
+}
